@@ -1,7 +1,8 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { useState, useEffect } from 'react'
-import { supabase } from './lib/supabase'
 import { Session } from '@supabase/supabase-js'
+import { supabase } from './lib/supabase'
+import { initializeGA } from './lib/analytics'
 
 // Pages
 import LandingPage from './pages/LandingPage'
@@ -22,6 +23,9 @@ function App() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    // Initialize analytics
+    initializeGA()
+
     // Get initial session
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session)
@@ -33,7 +37,6 @@ function App() {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session)
-      setLoading(false)
     })
 
     return () => subscription.unsubscribe()
