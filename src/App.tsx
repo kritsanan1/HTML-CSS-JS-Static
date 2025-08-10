@@ -1,4 +1,3 @@
-
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { supabase } from './lib/supabase'
@@ -6,6 +5,8 @@ import { Session } from '@supabase/supabase-js'
 
 // Pages
 import LandingPage from './pages/LandingPage'
+import LoginPage from './pages/LoginPage'
+import RegisterPage from './pages/RegisterPage'
 import UserDashboard from './pages/UserDashboard'
 import AdminDashboard from './pages/AdminDashboard'
 import ContentPortal from './pages/ContentPortal'
@@ -48,11 +49,13 @@ function App() {
         <Navbar session={session} />
         <Routes>
           <Route path="/" element={<LandingPage />} />
-          <Route path="/dashboard" element={<UserDashboard session={session} />} />
-          <Route path="/admin" element={<AdminDashboard session={session} />} />
-          <Route path="/content" element={<ContentPortal session={session} />} />
-          <Route path="/payment" element={<PaymentPage session={session} />} />
-          <Route path="/analytics" element={<AnalyticsDashboard session={session} />} />
+          <Route path="/login" element={!session ? <LoginPage /> : <UserDashboard />} />
+          <Route path="/register" element={!session ? <RegisterPage /> : <UserDashboard />} />
+          <Route path="/dashboard" element={session ? <UserDashboard /> : <LoginPage />} />
+          <Route path="/admin" element={session ? <AdminDashboard /> : <LoginPage />} />
+          <Route path="/content" element={session ? <ContentPortal /> : <LoginPage />} />
+          <Route path="/payment" element={session ? <PaymentPage /> : <LoginPage />} />
+          <Route path="/analytics" element={session ? <AnalyticsDashboard /> : <LoginPage />} />
         </Routes>
       </div>
     </Router>
